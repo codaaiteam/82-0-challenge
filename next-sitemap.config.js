@@ -20,6 +20,7 @@ const contentPages = [
   '/82-0-nba',
   '/82-0-basketball',
   '/82-0-draft',
+  '/82-0-team-generator',
   '/72-0',
   '/16-0',
   '/best-82-0-team',

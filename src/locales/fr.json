@@ -1181,6 +1181,33 @@
           ]
         }
       ]
+    },
+    "teamGenerator": {
+      "title": "Générateur d'Équipe 82-0 — Équipe et Décennie NBA au Hasard",
+      "description": "Le générateur d'équipe 82-0 tire une franchise NBA et une décennie à chaque tour. Choisissez un joueur par tirage, formez votre cinq et visez le 82-0.",
+      "h1": "Générateur d'équipe 82-0",
+      "intro": "Le générateur d'équipe 82-0 est la machine à sous du défi 82-0 : à chaque tour, il tire une franchise NBA et une décennie, et vous choisissez un joueur de cette équipe à cette époque. Cinq tirages, cinq choix, une saison de 82 matchs. Cliquez sur Spin ci-dessous pour générer votre première équipe.",
+      "sections": [
+        {
+          "h2": "Comment fonctionne le générateur d'équipe 82-0",
+          "paragraphs": [
+            "Chaque tirage s'arrête sur une équipe et une décennie — les Celtics des années 80, les Warriors des années 2010 — et affiche les joueurs de cette franchise à cette période. Vous en prenez un et le placez à un poste libre qu'il a réellement joué. Les décennies peuvent se répéter.",
+            "Le vivier compte 420 joueurs, soixante par décennie des années 60 aux années 2020. Chaque carte reflète cette période précise de la carrière, donc un même nom vaut beaucoup plus ou beaucoup moins selon la décennie tirée."
+          ]
+        },
+        {
+          "h2": "Mauvais tirage : les relances",
+          "paragraphs": [
+            "Vous avez une relance d'équipe et une relance de décennie par partie : la première garde la décennie et change la franchise, la seconde garde la franchise et change la décennie. Mieux vaut souvent les utiliser tôt. Attention aussi aux postes : le générateur ne s'arrête que sur une équipe et une décennie qui ont au moins un joueur pour un poste libre, mais en fin de draft ce peut être un simple remplaçant, donc remplissez tôt les postes difficiles."
+          ]
+        },
+        {
+          "h2": "De l'équipe générée au 82-0",
+          "paragraphs": [
+            "Une fois le cinquième joueur fixé, les 82 matchs sont simulés. Le bilan vient de la production ajustée à l'époque passée dans une courbe de victoires non linéaire, avec des seuils qui pénalisent les effectifs trop déséquilibrés. Aucune vraie équipe NBA n'a fait 82-0 ; le record est le 73-9 des Warriors 2015-16. Pour choisir sans hasard, utilisez le constructeur de cinq personnalisé."
+          ]
+        }
+      ]
     }
   },
   "cta": {
@@ -1210,7 +1237,8 @@
     "related": "Guides connexes",
     "leaderboard": "Classement",
     "nhl": "Défi 82-0 NHL (Hockey)",
-    "seventeenZero": "Défi 17-0 (NFL)"
+    "seventeenZero": "Défi 17-0 (NFL)",
+    "teamGenerator": "Générateur d'équipe 82-0"
   },
   "wcGame": {
     "squad": "EFFECTIF",

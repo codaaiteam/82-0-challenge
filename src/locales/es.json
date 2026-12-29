@@ -1181,6 +1181,33 @@
           ]
         }
       ]
+    },
+    "teamGenerator": {
+      "title": "Generador de Equipos 82-0 — Equipo y Década NBA al Azar",
+      "description": "El generador de equipos 82-0 sortea una franquicia NBA y una década en cada ronda. Elige un jugador de cada tirada, arma tu quinteto y mira si llega al 82-0.",
+      "h1": "Generador de equipos 82-0",
+      "intro": "El generador de equipos 82-0 es la tragaperras del reto 82-0: en cada ronda sortea una franquicia NBA y una década, y eliges un jugador de ese equipo en esa época. Cinco tiradas, cinco elecciones, una temporada de 82 partidos. Pulsa Spin abajo para generar tu primer equipo.",
+      "sections": [
+        {
+          "h2": "Cómo funciona el generador de equipos 82-0",
+          "paragraphs": [
+            "Cada tirada se detiene en un equipo y una década —por ejemplo los Celtics de los 80 o los Warriors de los 2010— y muestra los jugadores de esa franquicia en esa etapa. Eliges uno y lo colocas en una posición libre que de verdad jugó. Las décadas pueden repetirse.",
+            "La base tiene 420 jugadores, sesenta por década desde los años 60 hasta los 2020. Cada carta refleja esa etapa concreta de su carrera, así que el mismo nombre vale mucho más o mucho menos según la década que te toque."
+          ]
+        },
+        {
+          "h2": "Si te sale un mal equipo: los saltos",
+          "paragraphs": [
+            "Tienes un salto de equipo y un salto de década por partida: el primero mantiene la década y cambia la franquicia, el segundo mantiene la franquicia y cambia la década. Suele convenir usarlos pronto. Y ojo con las posiciones: el generador solo se detiene en equipos y décadas con algún jugador que encaje en un hueco libre, pero al final puede quedar un único suplente, así que llena pronto las posiciones difíciles."
+          ]
+        },
+        {
+          "h2": "Del equipo generado al 82-0",
+          "paragraphs": [
+            "Con el quinto jugador fijado se simulan los 82 partidos. El récord sale de la producción ajustada por época pasada por una curva de victorias no lineal, con umbrales que castigan los quintetos de una sola dimensión. Ningún equipo real de la NBA ha ido 82-0; el mejor récord es el 73-9 de los Warriors 2015-16. Si prefieres elegir sin azar, usa el Constructor de quintetos."
+          ]
+        }
+      ]
     }
   },
   "cta": {
@@ -1210,7 +1237,8 @@
     "related": "Guías relacionadas",
     "leaderboard": "Clasificación",
     "nhl": "Desafío 82-0 NHL (Hockey)",
-    "seventeenZero": "Desafío 17-0 (NFL)"
+    "seventeenZero": "Desafío 17-0 (NFL)",
+    "teamGenerator": "Generador de equipos 82-0"
   },
   "wcGame": {
     "squad": "PLANTILLA",

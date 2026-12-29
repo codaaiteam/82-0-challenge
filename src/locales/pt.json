@@ -1181,6 +1181,33 @@
           ]
         }
       ]
+    },
+    "teamGenerator": {
+      "title": "Gerador de Time 82-0 — Time e Década da NBA Aleatórios",
+      "description": "O gerador de time 82-0 sorteia uma franquia da NBA e uma década a cada rodada. Escolha um jogador de cada giro, monte seu quinteto e veja se ele vai 82-0.",
+      "h1": "Gerador de time 82-0",
+      "intro": "O gerador de time 82-0 é o caça-níquel no centro do desafio 82-0: a cada rodada ele sorteia uma franquia da NBA e uma década, e você escolhe um jogador daquele time naquela época. Cinco giros, cinco escolhas, uma temporada de 82 jogos. Clique em Spin abaixo para gerar seu primeiro time.",
+      "sections": [
+        {
+          "h2": "Como funciona o gerador de time 82-0",
+          "paragraphs": [
+            "Cada giro para em um time e uma década — os Celtics dos anos 80 ou os Warriors dos anos 2010 — e mostra os jogadores daquela franquia naquele período. Você escolhe um e coloca numa posição livre que ele realmente jogou. As décadas podem se repetir.",
+            "A base tem 420 jogadores, sessenta por década dos anos 60 aos anos 2020. Cada carta reflete aquela fase da carreira, então o mesmo nome pode valer muito mais ou muito menos dependendo da década sorteada."
+          ]
+        },
+        {
+          "h2": "Saiu um time ruim? Os pulos",
+          "paragraphs": [
+            "Você tem um pulo de time e um pulo de década por partida: o primeiro mantém a década e troca a franquia, o segundo mantém a franquia e troca a década. Normalmente vale usar cedo. E atenção às posições: o gerador só para em time e década com pelo menos um jogador que caiba numa vaga livre, mas no fim pode sobrar só um reserva, então preencha cedo as posições difíceis."
+          ]
+        },
+        {
+          "h2": "Do time gerado ao 82-0",
+          "paragraphs": [
+            "Com o quinto jogador definido, os 82 jogos são simulados. A campanha vem da produção ajustada por era passada por uma curva de vitórias não linear, com limites que punem elencos de uma dimensão só. Nenhum time real da NBA foi 82-0; o recorde é o 73-9 dos Warriors 2015-16. Para escolher sem sorteio, use o montador de quinteto personalizado."
+          ]
+        }
+      ]
     }
   },
   "cta": {
@@ -1210,7 +1237,8 @@
     "related": "Guias relacionados",
     "leaderboard": "Ranking",
     "nhl": "Desafio 82-0 NHL (Hóquei)",
-    "seventeenZero": "Desafio 17-0 (NFL)"
+    "seventeenZero": "Desafio 17-0 (NFL)",
+    "teamGenerator": "Gerador de time 82-0"
   },
   "wcGame": {
     "squad": "ELENCO",

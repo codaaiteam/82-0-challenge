@@ -1181,6 +1181,33 @@
           ]
         }
       ]
+    },
+    "teamGenerator": {
+      "title": "82-0 Team-Generator — Zufälliges NBA-Team und Jahrzehnt",
+      "description": "Der 82-0 Team-Generator lost in jeder Runde ein NBA-Team und ein Jahrzehnt aus. Wähle aus jedem Dreh einen Spieler, baue deine Fünf und versuche 82-0.",
+      "h1": "82-0 Team-Generator",
+      "intro": "Der 82-0 Team-Generator ist der Spielautomat im Kern der 82-0 Challenge: Jede Runde dreht er ein zufälliges NBA-Team und ein zufälliges Jahrzehnt, und du draftest einen Spieler aus diesem Team in dieser Ära. Fünf Drehs, fünf Picks, eine Saison mit 82 Spielen. Klicke unten auf Spin, um dein erstes Team zu erzeugen.",
+      "sections": [
+        {
+          "h2": "So funktioniert der 82-0 Team-Generator",
+          "paragraphs": [
+            "Jeder Dreh landet auf einem Team und einem Jahrzehnt — etwa den Celtics der 80er oder den Warriors der 2010er — und zeigt die Spieler dieser Franchise aus dieser Zeit. Du nimmst einen und setzt ihn auf eine freie Position, die er wirklich gespielt hat. Jahrzehnte können sich wiederholen.",
+            "Der Pool umfasst 420 Spieler, sechzig pro Jahrzehnt von den 1960ern bis zu den 2020ern. Jede Karte spiegelt genau diese Phase der Karriere wider, deshalb ist derselbe Name je nach Jahrzehnt viel mehr oder viel weniger wert."
+          ]
+        },
+        {
+          "h2": "Schlechter Dreh: die Skips",
+          "paragraphs": [
+            "Pro Spiel hast du einen Team-Skip und einen Ära-Skip: Der erste behält das Jahrzehnt und lost das Team neu aus, der zweite behält das Team und lost das Jahrzehnt neu aus. Meist lohnt es sich, sie früh einzusetzen. Und achte auf die Positionen: Der Generator landet nur auf Team und Jahrzehnt mit mindestens einem Spieler für eine freie Position, spät im Draft ist das aber oft nur ein Bankspieler — fülle schwierige Positionen also früh."
+          ]
+        },
+        {
+          "h2": "Vom generierten Team zu 82-0",
+          "paragraphs": [
+            "Sobald der fünfte Pick feststeht, werden alle 82 Spiele simuliert. Die Bilanz ergibt sich aus der ära-bereinigten Produktion über eine nichtlineare Siegkurve, mit Schwellen, die einseitige Kader bestrafen. Kein echtes NBA-Team ist je 82-0 gegangen; der Rekord ist 73-9 der Warriors 2015-16. Wer ohne Zufall wählen will, nutzt den Custom Lineup Builder."
+          ]
+        }
+      ]
     }
   },
   "cta": {
@@ -1210,7 +1237,8 @@
     "related": "Verwandte Guides",
     "leaderboard": "Rangliste",
     "nhl": "82-0 NHL Challenge (Hockey)",
-    "seventeenZero": "17-0 Challenge (NFL)"
+    "seventeenZero": "17-0 Challenge (NFL)",
+    "teamGenerator": "82-0 Team-Generator"
   },
   "wcGame": {
     "squad": "KADER",

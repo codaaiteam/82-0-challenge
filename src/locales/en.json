@@ -1810,6 +1810,41 @@
           ]
         }
       ]
+    },
+    "teamGenerator": {
+      "title": "82-0 Team Generator — Random NBA Team & Era Spins",
+      "description": "The 82-0 team generator spins a random NBA franchise and decade for each of your five picks. Draft from what it gives you, then see if the team goes 82-0.",
+      "h1": "82-0 Team Generator",
+      "intro": "The 82-0 team generator is the slot machine at the heart of the 82-0 challenge: every round it spins a random NBA franchise and a random decade, and you draft one player from that team in that era. Five spins, five picks, one 82-game season. Hit Spin below to generate your first team.",
+      "sections": [
+        {
+          "h2": "How the 82-0 team generator works",
+          "paragraphs": [
+            "Each round the generator lands on a team and a decade — say the 1980s Celtics or the 2010s Warriors — and shows you the players from that franchise in that stretch. You take one of them and place him in an open court slot he actually played. Then the next spin. Decades can repeat, so two picks from the 1990s are possible if the reels land there twice.",
+            "The pool behind the generator holds 420 players, sixty from each decade from the 1960s to the 2020s. Every card reflects that specific era of a player's career, so the same name can be a much better or much worse pick depending on which decade the generator hands you."
+          ]
+        },
+        {
+          "h2": "Skips: when the generator gives you a bad team",
+          "paragraphs": [
+            "Not every spin is kind. You get one team skip and one era skip per game: the team skip keeps the decade and re-rolls the franchise, the era skip keeps the franchise and re-rolls the decade. Spending them early is usually right, because a weak first pick is a hole the last four rounds rarely fill.",
+            "The other constraint is position. The generator only lands on a team and decade that still has at least one player who fits an open slot, but late in the draft that can mean a single bench name. Filling the hardest slots early, while the spins still have plenty to choose from, is most of the skill in the 82-0 team generator."
+          ]
+        },
+        {
+          "h2": "From generated team to 82-0 season",
+          "paragraphs": [
+            "Once the fifth pick is locked, the season simulates all 82 games. The projected record comes from your lineup's era-adjusted production run through a non-linear win curve, with category gates that punish one-dimensional rosters — five scorers with no rim protection lose the close games.",
+            "For context, no real NBA team has gone 82-0. The best regular season is 73-9 by the 2015-16 Golden State Warriors. A generated five that lands in the high 70s is a genuinely strong run."
+          ]
+        },
+        {
+          "h2": "Generator or builder: which mode should you play?",
+          "paragraphs": [
+            "If you want the random draw, play the generator on this page or the Daily Challenge, where everyone in the world gets the same spins once per day. If you would rather pick any five legends with no randomness at all, the Custom Lineup Builder skips the generator entirely. Era Mode keeps the spins but forces one legend per decade."
+          ]
+        }
+      ]
     }
   },
   "cta": {
@@ -1839,7 +1874,8 @@
     "related": "Related guides",
     "leaderboard": "Leaderboard",
     "nhl": "82-0 NHL Challenge (Hockey)",
-    "seventeenZero": "17-0 Challenge (NFL)"
+    "seventeenZero": "17-0 Challenge (NFL)",
+    "teamGenerator": "82-0 Team Generator"
   },
   "wcGame": {
     "squad": "SQUAD",
