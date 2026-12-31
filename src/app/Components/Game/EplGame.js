@@ -7,6 +7,7 @@ import {
   eplPlayersFor, eplSpinCombo, eplRerollTeam, eplRerollEra, eplSimulateSeason, eplRandomPick,
 } from '@/lib/eplEngine';
 import { downloadPoster } from '@/lib/poster';
+import { track as trackEvent, EVENTS } from '@/lib/track';
 
 const SITE_URL = 'https://www.82-0-challenge.com';
 const SPIN_MS = 1400;
@@ -76,7 +77,10 @@ export default function EplGame({ t }) {
     }, SPIN_TICK);
   }, []);
 
-  const handleSpin = () => animateTo(eplSpinCombo(pickedIds, openSlots));
+  const handleSpin = () => {
+    if (Object.values(slots).every(s => !s)) trackEvent(EVENTS.GAME_START, { game: '38-0', mode: mode || 'standard' });
+    animateTo(eplSpinCombo(pickedIds, openSlots));;
+  };
 
   const handleTeamSkip = () => {
     if (teamSkips <= 0 || phase !== 'pick') return;
@@ -103,7 +107,9 @@ export default function EplGame({ t }) {
     setSelected(null);
     setSlots(newSlots);
     if (Object.values(newSlots).every(Boolean)) {
-      setResult(eplSimulateSeason(newSlots));
+      const res = eplSimulateSeason(newSlots);
+      setResult(res);
+      trackEvent(EVENTS.GAME_FINISH, { game: '38-0', mode: mode || 'standard', record: `${res.wins}-${res.losses}`, grade: res.grade });
       setPhase('result');
     } else {
       setCombo(null);
@@ -130,6 +136,7 @@ export default function EplGame({ t }) {
     : '';
 
   const handleCopy = async () => {
+    trackEvent(EVENTS.SHARE_CLICK, { game: '38-0', method: 'copy' });
     try {
       await navigator.clipboard.writeText(`${shareText} ${SITE_URL}/38-0`);
       setCopied(true);
@@ -141,6 +148,7 @@ export default function EplGame({ t }) {
 
   const handlePoster = () => {
     if (!result) return;
+    trackEvent(EVENTS.SHARE_CLICK, { game: '38-0', method: 'poster' });
     downloadPoster({
       brand: '38-0 CHALLENGE',
       record: `${result.wins}-${result.losses}`,

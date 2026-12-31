@@ -7,6 +7,7 @@ import {
   nflPlayersFor, nflSpinCombo, nflRerollTeam, nflRerollEra, nflSimulateSeason, nflRandomPick,
 } from '@/lib/nflEngine';
 import { downloadPoster } from '@/lib/poster';
+import { track as trackEvent, EVENTS } from '@/lib/track';
 
 const SITE_URL = 'https://www.82-0-challenge.com';
 const SPIN_MS = 1400;
@@ -76,7 +77,10 @@ export default function NflGame({ t, games = 20, path = '/20-0', brand = '20-0 C
     }, SPIN_TICK);
   }, []);
 
-  const handleSpin = () => animateTo(nflSpinCombo(pickedIds, openSlots));
+  const handleSpin = () => {
+    if (Object.values(slots).every(s => !s)) trackEvent(EVENTS.GAME_START, { game: 'nfl', mode: mode || 'standard' });
+    animateTo(nflSpinCombo(pickedIds, openSlots));;
+  };
 
   const handleTeamSkip = () => {
     if (teamSkips <= 0 || phase !== 'pick') return;
@@ -108,7 +112,9 @@ export default function NflGame({ t, games = 20, path = '/20-0', brand = '20-0 C
     setSelected(null);
     setSlots(newSlots);
     if (Object.values(newSlots).every(Boolean)) {
-      setResult(nflSimulateSeason(newSlots, games));
+      const res = nflSimulateSeason(newSlots, games);
+      setResult(res);
+      trackEvent(EVENTS.GAME_FINISH, { game: 'nfl', mode: mode || 'standard', record: `${res.wins}-${res.losses}`, grade: res.grade });
       setPhase('result');
     } else {
       setCombo(null);
@@ -135,6 +141,7 @@ export default function NflGame({ t, games = 20, path = '/20-0', brand = '20-0 C
     : '';
 
   const handleCopy = async () => {
+    trackEvent(EVENTS.SHARE_CLICK, { game: 'nfl', method: 'copy' });
     try {
       await navigator.clipboard.writeText(`${shareText} ${SITE_URL}${path}`);
       setCopied(true);
@@ -146,6 +153,7 @@ export default function NflGame({ t, games = 20, path = '/20-0', brand = '20-0 C
 
   const handlePoster = () => {
     if (!result) return;
+    trackEvent(EVENTS.SHARE_CLICK, { game: 'nfl', method: 'poster' });
     downloadPoster({
       brand,
       record: `${result.wins}-${result.losses}`,

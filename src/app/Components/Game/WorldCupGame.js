@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import styles from './WorldCup.module.css';
 import { TEAMS, editionsOf, getSquad, buildAllStarsPool } from '@/lib/wcTeams';
+import { track as trackEvent, EVENTS } from '@/lib/track';
 import {
   FORMATIONS, FORMATION_KEYS, STYLES, MODES, SQUAD_SOURCES, FORMATS,
   GAUNTLET_ROUNDS, SINGLE_OPPONENT,
@@ -74,6 +75,7 @@ export default function WorldCupGame({ t }) {
   }
 
   function onRoll() {
+    trackEvent(EVENTS.GAME_START, { game: 'world_cup', format, source });
     if (source === 'All-Stars') {
       setDrawn({ allStars: true });
       setPool(buildAllStarsPool(rng()));
@@ -184,10 +186,12 @@ export default function WorldCupGame({ t }) {
       if (!r.win) {
         setGauntlet({ round, results, status: 'out' });
         setResult({ ...r, gauntletEnd: 'out', round });
+        trackEvent(EVENTS.GAME_FINISH, { game: 'world_cup', format, result: 'out', round });
         bumpStats(prev => ({ games: prev.games + 1, streak: 0 }));
       } else if (round === GAUNTLET_ROUNDS.length - 1) {
         setGauntlet({ round, results, status: 'champion' });
         setResult({ ...r, gauntletEnd: 'champion', round });
+        trackEvent(EVENTS.GAME_FINISH, { game: 'world_cup', format, result: 'champion', round });
         bumpStats(prev => {
           const streak = prev.streak + 1;
           return {
@@ -208,6 +212,7 @@ export default function WorldCupGame({ t }) {
 
     const r = simulate(lineup, formationKey, style, mode, { opponent: SINGLE_OPPONENT, useChem });
     setResult(r);
+    trackEvent(EVENTS.GAME_FINISH, { game: 'world_cup', format, result: r.win ? 'win' : 'loss', perfect: !!r.perfect });
     bumpStats(prev => {
       const streak = r.win ? prev.streak + 1 : 0;
       return {

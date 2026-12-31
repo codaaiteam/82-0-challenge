@@ -16,6 +16,7 @@ import { submitScore, saveSubmission } from '@/lib/leaderboard';
 import ShareModal from './ShareModal';
 import MiniCourt from './MiniCourt';
 import ArchivePanel from './ArchivePanel';
+import { track as trackEvent, EVENTS } from '@/lib/track';
 
 const TOTAL_ROUNDS = 5;
 const SITE_URL = 'https://www.82-0-challenge.com';
@@ -283,7 +284,12 @@ export default function GameMain({ t, initialMode = null, variant = null }) {
     }, SPIN_TICK);
   }, []);
 
+  const startedRef = useRef(false); // analytics only (#10980)
   const handleSpin = () => {
+    if (!startedRef.current) {
+      startedRef.current = true;
+      trackEvent(EVENTS.GAME_START, { game: 'nba', mode: isDaily ? (archiveDate ? 'archive' : 'daily') : (variant ? variant.id : (mode || 'standard')) });
+    }
     if (isDaily && dailySeq.current) {
       const next = dailySeq.current[lineup.length];
       if (next && comboIsDraftable(next, pickedIds, openSlots)) {
@@ -353,6 +359,7 @@ export default function GameMain({ t, initialMode = null, variant = null }) {
   const startSim = (lineupArr, opts = {}) => {
     const res = simulateSeason(lineupArr, opts);
     setResult(res);
+    trackEvent(EVENTS.GAME_FINISH, { game: 'nba', mode: isDaily ? (archiveDate ? 'archive' : 'daily') : (variant ? variant.id : (mode || 'standard')), record: `${res.wins}-${res.losses}`, grade: res.grade });
     setStory(buildSeasonStory(res));
     setSimIdx(0);
     setPhase(revealMode === 'instant' ? 'result' : 'sim');
@@ -385,6 +392,7 @@ export default function GameMain({ t, initialMode = null, variant = null }) {
   };
 
   const handleRestart = (style = playstyle) => {
+    startedRef.current = false;
     // Random Era hands out a fresh decade each replay.
     if (filterCfg?.random) setActiveParam(randomPick(DECADES));
     setPhase('spin');
@@ -447,6 +455,7 @@ export default function GameMain({ t, initialMode = null, variant = null }) {
 
   const handlePoster = () => {
     if (!result) return;
+    trackEvent(EVENTS.SHARE_CLICK, { game: 'nba', method: 'poster' });
     downloadPoster({
       brand: '82-0 CHALLENGE',
       record: `${result.wins}-${result.losses}`,
@@ -466,6 +475,7 @@ export default function GameMain({ t, initialMode = null, variant = null }) {
   const hoursToNext = Math.ceil(msToNextUtcMidnight() / 3600000);
 
   const handleCopy = async () => {
+    trackEvent(EVENTS.SHARE_CLICK, { game: 'nba', method: 'copy' });
     try {
       await navigator.clipboard.writeText(`${shareText} ${SITE_URL}`);
       setCopied(true);

@@ -5,6 +5,7 @@
 import { useState, useEffect } from 'react';
 import styles from './Archive.module.css';
 import { isUnlocked, startCheckout, handleReturn, restorePurchase, track, priceLabel } from '@/lib/unlock';
+import { track as trackEvent, EVENTS } from '@/lib/track';
 
 const SITE = '82-0';
 const PRODUCT = 'archive';
@@ -69,10 +70,16 @@ export default function ArchivePanel({ t, onPlay, current }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => { if (!unlocked) track('unlock_view', { site: SITE, product: PRODUCT }); }, [unlocked]);
+  useEffect(() => {
+    if (!unlocked) {
+      track('unlock_view', { site: SITE, product: PRODUCT });
+      trackEvent(EVENTS.PAYWALL_VIEW, { game: 'nba', product: PRODUCT });
+    }
+  }, [unlocked]);
 
   const buy = async () => {
     track('unlock_click', { site: SITE, product: PRODUCT });
+    trackEvent(EVENTS.PAYWALL_CLICK, { game: 'nba', product: PRODUCT });
     setBusy(true); setMsg(s.opening);
     try { await startCheckout(SITE, PRODUCT); }
     catch { setBusy(false); setMsg(s.error); }

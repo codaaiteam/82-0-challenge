@@ -5,6 +5,7 @@ import {
   PLAYERS, PLAYSTYLE_IDS, buildSlots, simulateSeason, DECADES, ALL_TEAMS,
 } from '@/lib/engine';
 import styles from './TeamBuilderTool.module.css';
+import { track as trackEvent, EVENTS } from '@/lib/track';
 
 const POOL_LIMIT = 48;
 
@@ -63,6 +64,7 @@ export default function TeamBuilderTool({ t }) {
 
   const pickPlayer = (p) => {
     if (!selSlot) return;
+    if (slots.every(s => !s.player)) trackEvent(EVENTS.GAME_START, { game: 'team_builder' });
     const next = slots.map(s => (s.id === selSlot.id ? { ...s, player: p } : s));
     setSlots(next);
     setResult(null);
@@ -78,7 +80,9 @@ export default function TeamBuilderTool({ t }) {
 
   const simulate = () => {
     if (!full) return;
-    setResult(simulateSeason(slots.map(s => s.player)));
+    const res = simulateSeason(slots.map(s => s.player));
+    setResult(res);
+    trackEvent(EVENTS.GAME_FINISH, { game: 'team_builder', record: `${res.wins}-${res.losses}`, grade: res.grade });
   };
 
   const shown = pool.slice(0, POOL_LIMIT);

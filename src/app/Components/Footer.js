@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import styles from './Footer.module.css';
+import OutboundTracker from './OutboundTracker';
 
 const Footer = ({ t, lang = 'en' }) => {
   // English canonical URLs are locale-less — link to root paths.
   const prefix = lang === 'en' ? '' : `/${lang}`;
   return (
     <footer className={styles.footer}>
+      <OutboundTracker />
       <div className={styles.footerLinks}>
         <div className={styles.footerSection}>
           <h3>{t?.footer?.pages || 'Pages'}</h3>

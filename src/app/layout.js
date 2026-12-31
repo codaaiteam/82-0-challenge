@@ -24,6 +24,8 @@ export default function RootLayout({ children, params }) {
   return (
     <html lang={params?.lang || 'en'}>
       <head>
+        {/* Pageview queue stub: custom events fired before the script loads are replayed (#10980) */}
+        <script dangerouslySetInnerHTML={{ __html: 'window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}' }} />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />

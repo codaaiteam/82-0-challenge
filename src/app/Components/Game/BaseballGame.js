@@ -11,6 +11,7 @@ import {
   aflPreSeasonOdds,
 } from '@/lib/baseballEngine';
 import { downloadPoster } from '@/lib/poster';
+import { track as trackEvent, EVENTS } from '@/lib/track';
 
 const SITE_URL = 'https://www.82-0-challenge.com/162-0';
 const STRUCTURE = 'classic';
@@ -155,6 +156,7 @@ export default function BaseballGame({ t }) {
     setPosFilter('All');
     setDisplay({ team: '???', era: "??'s" });
     setPhase('spin');
+    trackEvent(EVENTS.GAME_START, { game: 'baseball', difficulty });
   };
 
   // ----- spinning -----
@@ -247,6 +249,7 @@ export default function BaseballGame({ t }) {
   const handleSimulate = () => {
     const r = aflSimulateSeason(slots.map(s => ({ bucket: s.bucket, label: s.label, player: s.player })));
     setResult(r);
+    trackEvent(EVENTS.GAME_FINISH, { game: 'baseball', difficulty, record: `${r.wins}-${r.losses}`, grade: r.grade });
     setPb(recordRun(r));
     setRevealed(0);
     setMinute(0);
@@ -310,6 +313,7 @@ export default function BaseballGame({ t }) {
     : '';
 
   const handleCopy = async () => {
+    trackEvent(EVENTS.SHARE_CLICK, { game: 'baseball', method: 'copy' });
     try {
       await navigator.clipboard.writeText(`${shareText} ${SITE_URL}`);
       setCopied(true);
@@ -321,6 +325,7 @@ export default function BaseballGame({ t }) {
 
   const handlePoster = () => {
     if (!result) return;
+    trackEvent(EVENTS.SHARE_CLICK, { game: 'baseball', method: 'poster' });
     downloadPoster({
       brand: '162-0 CHALLENGE',
       record: `${result.wins}-${result.losses}`,
