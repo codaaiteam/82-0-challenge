@@ -14,7 +14,7 @@ export default function TermsOfUse() {
       <Header />
       <div className={styles.legalPage}>
         <h1>Terms of Use</h1>
-        <p className={styles.lastUpdated}>Last updated: June 6, 2026</p>
+        <p className={styles.lastUpdated}>Last updated: December 30, 2026</p>
 
         <h2>1. Acceptance of Terms</h2>
         <p>
@@ -27,6 +27,17 @@ export default function TermsOfUse() {
           The Site provides a free browser-based fantasy team builder game. Players draft a
           five-player lineup of historical basketball players and receive a simulated season
           record based on aggregate statistics. The game is for entertainment purposes only.
+        </p>
+
+        <h2>2a. Daily Challenge Archive (optional purchase)</h2>
+        <p>
+          The game, including today&apos;s Daily Challenge, is free to play. The Daily Challenge Archive
+          is an optional add-on that lets you replay past Daily Challenges. It is a one-time payment
+          (no subscription); the price is shown before you pay and may differ between visitors while we
+          test pricing. It is sold by CODEFASHION TECH LTD and processed by Stripe. The unlock is stored
+          in your browser; on another browser or device you can restore it with the email you paid with.
+          Archive runs do not count on the leaderboard. For refunds or payment questions, email{' '}
+          <a href="mailto:contact@82-0-challenge.com">contact@82-0-challenge.com</a>.
         </p>
 
         <h2>3. Not Affiliated with the NBA</h2>

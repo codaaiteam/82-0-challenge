@@ -1,0 +1,126 @@
+.box {
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.2rem;
+  background: #161b27;
+  border: 1px solid rgba(242, 100, 30, 0.45);
+  border-radius: 14px;
+  text-align: left;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  color: #eef1f8;
+  margin-bottom: 0.35rem;
+}
+.lock {
+  width: 12px;
+  height: 14px;
+  border: 2px solid #f2641e;
+  border-radius: 3px;
+  position: relative;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.lock::before {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: -8px;
+  width: 6px;
+  height: 7px;
+  border: 2px solid #f2641e;
+  border-bottom: 0;
+  border-radius: 5px 5px 0 0;
+}
+.lead {
+  color: #a6adba;
+  font-size: 0.9rem;
+  margin: 0 0 0.6rem;
+}
+.list {
+  margin: 0 0 0.9rem;
+  padding-left: 1.1rem;
+  color: #d4d9e3;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  list-style: disc;
+}
+.list li {
+  display: list-item;
+  margin: 0 0 0.25rem;
+  padding: 0;
+  font-size: inherit;
+}
+.list li::marker { color: #f2641e; }
+.buy {
+  background: linear-gradient(135deg, #f2641e, #c24e12);
+  color: #fff;
+  border: none;
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.buy:disabled { opacity: 0.6; cursor: default; }
+.ghost {
+  background: transparent;
+  color: #eef1f8;
+  border: 1px solid #3b414e;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.ghost:hover { border-color: #f2641e; }
+.small {
+  color: #8a91a0;
+  font-size: 0.78rem;
+  margin: 0.45rem 0 0;
+}
+.msg {
+  color: #f6c28b;
+  font-size: 0.86rem;
+  margin: 0.6rem 0 0;
+}
+.restore {
+  margin-top: 0.7rem;
+  color: #a6adba;
+  font-size: 0.85rem;
+}
+.restore summary { cursor: pointer; }
+.restoreForm {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+.input {
+  flex: 1 1 160px;
+  min-width: 0;
+  background: #1b1e27;
+  border: 1px solid #2c313d;
+  border-radius: 10px;
+  color: #eef1f8;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.95rem;
+  color-scheme: dark;
+}
+.input:focus { outline: none; border-color: #f2641e; }
+.pickRow {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.pickLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  color: #a6adba;
+  font-size: 0.82rem;
+  flex: 1 1 170px;
+}

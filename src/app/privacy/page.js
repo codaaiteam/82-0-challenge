@@ -14,7 +14,7 @@ export default function PrivacyPolicy() {
       <Header />
       <div className={styles.legalPage}>
         <h1>Privacy Policy</h1>
-        <p className={styles.lastUpdated}>Last updated: June 7, 2026</p>
+        <p className={styles.lastUpdated}>Last updated: December 30, 2026</p>
 
         <h2>1. Introduction</h2>
         <p>
@@ -27,6 +27,7 @@ export default function PrivacyPolicy() {
         <ul>
           <li><strong>Game data:</strong> Your lineup picks and results are processed in your browser. The Daily Challenge stores your daily result in your browser&apos;s localStorage only. We do not store game data on our servers and we do not require accounts.</li>
           <li><strong>Analytics:</strong> We use a privacy-friendly, cookie-free analytics tool (Plausible-compatible) that collects aggregated, anonymized usage data such as page views, referrer, and approximate country. No personal identifiers are stored.</li>
+          <li><strong>Payments (Daily Challenge Archive):</strong> If you buy the optional Daily Challenge Archive unlock (a one-time payment; the price is shown on the button before you pay), payment is handled by Stripe on behalf of CODEFASHION TECH LTD. Stripe processes your card details and email under its own <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>; we do not see or store your card number. We do not run our own payment database: Stripe&apos;s record of the purchase (including the payment email and approximate country) is what lets you restore it on another device, and your browser stores the unlock in localStorage. We may test different prices with different visitors. For refunds or questions, email <a href="mailto:contact@82-0-challenge.com">contact@82-0-challenge.com</a>.</li>
           <li><strong>Log data:</strong> Our hosting provider may temporarily process standard server logs (IP address, browser type, timestamps) for security and operations.</li>
         </ul>
 

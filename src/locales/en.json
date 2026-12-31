@@ -242,6 +242,28 @@
       "title": "Join the Telegram community",
       "sub": "Post your best teams, get new daily challenges, and see who tops the leaderboard.",
       "btn": "Join"
+    },
+    "archive": {
+      "title": "Daily Challenge Archive",
+      "lockedLead": "Play {n} past Daily Challenges, one for every day since June 6, 2026.",
+      "f1": "Every past day, with the same spins everyone got that day",
+      "f2": "Replay any day as often as you like",
+      "f3": "Practice runs, kept off the leaderboard",
+      "buy": "Unlock All Challenges · {price}",
+      "once": "One-time payment. No subscription.",
+      "restoreQ": "Already paid on another device?",
+      "restorePh": "Payment email",
+      "restoreBtn": "Restore",
+      "restoreFail": "No purchase found for that email.",
+      "opening": "Opening secure checkout…",
+      "error": "Something went wrong. Please try again.",
+      "granted": "Unlocked. Thanks for supporting 82-0 Challenge!",
+      "failed": "We could not confirm the payment yet. Try Restore with your payment email in a minute.",
+      "pick": "Pick a day",
+      "play": "Play this day",
+      "random": "Random day",
+      "unlockedLead": "{n} past Daily Challenges. Archive runs do not count on the leaderboard.",
+      "offBoard": "Archive runs are practice and do not count on the leaderboard."
     }
   },
   "homeSeo": {

@@ -242,6 +242,28 @@
       "title": "Rejoindre la communauté Telegram",
       "sub": "Partage tes meilleures équipes, reçois des défis quotidiens et vise le haut du classement.",
       "btn": "Rejoindre"
+    },
+    "archive": {
+      "title": "Archives des Défis du jour",
+      "lockedLead": "Jouez {n} Défis du jour passés, un pour chaque jour depuis le 6 juin 2026.",
+      "f1": "Chaque jour passé, avec les mêmes tirages que tout le monde ce jour-là",
+      "f2": "Rejouez n’importe quel jour autant que vous voulez",
+      "f3": "Parties d’entraînement, hors classement",
+      "buy": "Débloquer tous les défis · {price}",
+      "once": "Paiement unique. Sans abonnement.",
+      "restoreQ": "Déjà payé sur un autre appareil ?",
+      "restorePh": "E-mail du paiement",
+      "restoreBtn": "Restaurer",
+      "restoreFail": "Aucun achat trouvé pour cet e-mail.",
+      "opening": "Ouverture du paiement sécurisé…",
+      "error": "Un problème est survenu. Réessayez.",
+      "granted": "Débloqué. Merci de soutenir 82-0 Challenge !",
+      "failed": "Nous n’avons pas encore pu confirmer le paiement. Essayez Restaurer avec votre e-mail de paiement dans une minute.",
+      "pick": "Choisissez un jour",
+      "play": "Jouer ce jour",
+      "random": "Jour au hasard",
+      "unlockedLead": "{n} Défis du jour passés. Les parties des archives ne comptent pas au classement.",
+      "offBoard": "Les parties des archives sont de l’entraînement et ne comptent pas au classement."
     }
   },
   "homeSeo": {

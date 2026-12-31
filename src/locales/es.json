@@ -242,6 +242,28 @@
       "title": "Únete a la comunidad de Telegram",
       "sub": "Comparte tus mejores equipos, recibe retos diarios y compite por la cima.",
       "btn": "Unirse"
+    },
+    "archive": {
+      "title": "Archivo de Desafíos Diarios",
+      "lockedLead": "Juega {n} Desafíos Diarios pasados, uno por cada día desde el 6 de junio de 2026.",
+      "f1": "Cada día pasado, con las mismas tiradas que tuvo todo el mundo ese día",
+      "f2": "Repite cualquier día tantas veces como quieras",
+      "f3": "Partidas de práctica, fuera de la clasificación",
+      "buy": "Desbloquear todos los desafíos · {price}",
+      "once": "Pago único. Sin suscripción.",
+      "restoreQ": "¿Ya pagaste en otro dispositivo?",
+      "restorePh": "Correo del pago",
+      "restoreBtn": "Restaurar",
+      "restoreFail": "No encontramos ninguna compra con ese correo.",
+      "opening": "Abriendo el pago seguro…",
+      "error": "Algo salió mal. Inténtalo de nuevo.",
+      "granted": "Desbloqueado. ¡Gracias por apoyar 82-0 Challenge!",
+      "failed": "Aún no pudimos confirmar el pago. Prueba Restaurar con tu correo del pago en un minuto.",
+      "pick": "Elige un día",
+      "play": "Jugar este día",
+      "random": "Día al azar",
+      "unlockedLead": "{n} Desafíos Diarios pasados. Las partidas del archivo no cuentan en la clasificación.",
+      "offBoard": "Las partidas del archivo son de práctica y no cuentan en la clasificación."
     }
   },
   "homeSeo": {

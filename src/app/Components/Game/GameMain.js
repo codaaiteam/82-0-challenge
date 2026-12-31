@@ -15,6 +15,7 @@ import { downloadPoster } from '@/lib/poster';
 import { submitScore, saveSubmission } from '@/lib/leaderboard';
 import ShareModal from './ShareModal';
 import MiniCourt from './MiniCourt';
+import ArchivePanel from './ArchivePanel';
 
 const TOTAL_ROUNDS = 5;
 const SITE_URL = 'https://www.82-0-challenge.com';
@@ -163,6 +164,8 @@ export default function GameMain({ t, initialMode = null, variant = null }) {
   const [copied, setCopied] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [dailyDone, setDailyDone] = useState(false);
+  // Daily Challenge Archive (paid): replaying a past day. null = today's Daily.
+  const [archiveDate, setArchiveDate] = useState(null);
   // Whether today's Daily has been played — drives the result-screen Daily CTA
   // (the retention hook shown after any non-daily run).
   const [dailyPlayedToday, setDailyPlayedToday] = useState(false);
@@ -187,6 +190,8 @@ export default function GameMain({ t, initialMode = null, variant = null }) {
   });
   const isDaily = mode === 'daily';
   const dailyStorageKey = `daily820:${dateKey()}`;
+  // The day whose spins we play: today, or the archive day being replayed.
+  const dayKey = archiveDate || dateKey();
 
   // Cap Mode budget tracking + the leaderboard mode tag for this variant.
   const capBudget = isCap ? gauntletBudget(capLevel) : CAP_BUDGET;
@@ -218,7 +223,8 @@ export default function GameMain({ t, initialMode = null, variant = null }) {
   // Daily mode: same seeded spins for everyone; one attempt per day.
   useEffect(() => {
     if (!isDaily) return;
-    dailySeq.current = dailyCombos(mulberry32(hashStr('82-0:' + dateKey())));
+    dailySeq.current = dailyCombos(mulberry32(hashStr('82-0:' + dayKey)));
+    if (archiveDate) return; // archive replays never restore or persist
     try {
       const saved = localStorage.getItem(dailyStorageKey);
       if (saved) {
@@ -234,7 +240,7 @@ export default function GameMain({ t, initialMode = null, variant = null }) {
       }
     } catch { /* corrupt storage — let them play */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isDaily]);
+  }, [isDaily, archiveDate]);
 
   // Result-screen Daily CTA: check if today's Daily was already used.
   useEffect(() => {
@@ -330,7 +336,7 @@ export default function GameMain({ t, initialMode = null, variant = null }) {
         return;
       }
       const res = startSim(newLineup, { difficulty });
-      if (isDaily) {
+      if (isDaily && !archiveDate) {
         setDailyDone(true);
         try {
           localStorage.setItem(dailyStorageKey, JSON.stringify({ slots: newSlots, result: res }));
@@ -417,6 +423,14 @@ export default function GameMain({ t, initialMode = null, variant = null }) {
     handleRestart(playstyle);
   };
 
+  // Start a replay of a past Daily (archive). Fresh board, same seeded spins as that day.
+  const playArchive = (day) => {
+    handleRestart(playstyle);
+    setDailyDone(false);
+    setArchiveDate(day);
+    try { document.getElementById('game')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch { /* ignore */ }
+  };
+
   const backToModes = () => {
     handleRestart('balanced');
     setPlaystyle('balanced');
@@ -427,7 +441,7 @@ export default function GameMain({ t, initialMode = null, variant = null }) {
   const shareText = result
     ? fmt(isDaily ? (g.daily?.shareText || g.shareText) : g.shareText, {
         record: `${result.wins}-${result.losses}`,
-        date: dateKey(),
+        date: dayKey,
       })
     : '';
 
@@ -445,7 +459,7 @@ export default function GameMain({ t, initialMode = null, variant = null }) {
         sub: `${s.player.team} · ${s.player.decade}`,
       })),
       url: 'www.82-0-challenge.com',
-      daily: isDaily ? `${g.daily?.badge || 'Daily Challenge'} · ${dateKey()}` : null,
+      daily: isDaily ? `${g.daily?.badge || 'Daily Challenge'} · ${dayKey}` : null,
     });
   };
 
@@ -468,7 +482,7 @@ export default function GameMain({ t, initialMode = null, variant = null }) {
   }, []);
 
   const handleLbSubmit = async () => {
-    if (!result || lbState === 'sending' || (lbState && lbState.rank)) return;
+    if (!result || archiveDate || lbState === 'sending' || (lbState && lbState.rank)) return;
     const name = lbName.trim();
     if (name.length < 2) return;
     try { localStorage.setItem('hoop820_name', name); } catch { /* ignore */ }
@@ -632,7 +646,7 @@ export default function GameMain({ t, initialMode = null, variant = null }) {
               : filterCfg
               ? `${cap.variants?.[variant.id] || variant.id}${activeParam ? ` · ${activeParam}` : ''}`
               : isDaily
-              ? `🗓️ ${g.daily?.badge || 'Daily Challenge'} · ${dateKey()}`
+              ? `🗓️ ${archiveDate ? (g.archive?.title || 'Daily Challenge Archive') : (g.daily?.badge || 'Daily Challenge')} · ${dayKey}`
               : `${g.styles?.[playstyle]?.name || playstyle}${showStats ? '' : ` · ${g.setup?.blindTag || 'Blind'}`}`}
           </div>
 
@@ -712,13 +726,21 @@ export default function GameMain({ t, initialMode = null, variant = null }) {
             {g.eraNote || 'Top number = raw career averages. “adj” = era-adjusted value the season is simulated on (older eras are scaled toward a modern baseline).'}
           </p>
 
-          {isDaily && dailyDone && (
+          {isDaily && dailyDone && !archiveDate && (
             <p className={styles.dailyComeback}>
               {fmt(g.daily?.comeback, { hours: hoursToNext })}
             </p>
           )}
 
-          {/* Global leaderboard submission */}
+          {/* Daily Challenge Archive: paid replays of past days (shown after a Daily). */}
+          {isDaily && (
+            <ArchivePanel t={g.archive} current={archiveDate} onPlay={playArchive} />
+          )}
+
+          {/* Global leaderboard submission (archive replays are practice only) */}
+          {archiveDate ? (
+            <p className={styles.dailyComeback}>{g.archive?.offBoard || 'Archive runs are practice and do not count on the leaderboard.'}</p>
+          ) : (
           <div className={styles.lbBlock}>
             {lbState && lbState.rank ? (
               <div className={styles.lbDone}>
@@ -755,6 +777,7 @@ export default function GameMain({ t, initialMode = null, variant = null }) {
               </>
             )}
           </div>
+          )}
 
           {/* Daily retention hook — after any non-daily run, point at today's
               (or tomorrow's) shared-spins challenge. Strings reuse g.daily. */}
@@ -873,7 +896,7 @@ export default function GameMain({ t, initialMode = null, variant = null }) {
           <span className={styles.variantTag}>🔄 {fmt(cap.swaps || 'Swaps ({n})', { n: capSwaps })}</span>
         )}
         {phase !== 'result' && isDaily && (
-          <span className={styles.dailyTag}>🗓️ {g.daily?.badge || 'Daily Challenge'} · {g.daily?.noSkips}</span>
+          <span className={styles.dailyTag}>🗓️ {archiveDate ? `${g.archive?.title || 'Daily Challenge Archive'} · ${archiveDate}` : (g.daily?.badge || 'Daily Challenge')} · {g.daily?.noSkips}</span>
         )}
         {filterCfg && !isDaily && (
           <span className={styles.variantTag}>

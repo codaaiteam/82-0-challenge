@@ -242,6 +242,28 @@
       "title": "Tritt der Telegram-Community bei",
       "sub": "Teile deine besten Teams, erhalte tägliche Challenges und erklimme die Rangliste.",
       "btn": "Beitreten"
+    },
+    "archive": {
+      "title": "Archiv der Tages-Challenges",
+      "lockedLead": "Spiele {n} vergangene Tages-Challenges, eine für jeden Tag seit dem 6. Juni 2026.",
+      "f1": "Jeder vergangene Tag, mit denselben Spins, die alle an diesem Tag hatten",
+      "f2": "Spiele jeden Tag so oft du willst",
+      "f3": "Übungsrunden, nicht in der Bestenliste",
+      "buy": "Alle Challenges freischalten · {price}",
+      "once": "Einmalige Zahlung. Kein Abo.",
+      "restoreQ": "Schon auf einem anderen Gerät bezahlt?",
+      "restorePh": "E-Mail der Zahlung",
+      "restoreBtn": "Wiederherstellen",
+      "restoreFail": "Kein Kauf für diese E-Mail gefunden.",
+      "opening": "Sichere Kasse wird geöffnet…",
+      "error": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+      "granted": "Freigeschaltet. Danke, dass du 82-0 Challenge unterstützt!",
+      "failed": "Wir konnten die Zahlung noch nicht bestätigen. Versuche in einer Minute „Wiederherstellen“ mit deiner Zahlungs-E-Mail.",
+      "pick": "Tag auswählen",
+      "play": "Diesen Tag spielen",
+      "random": "Zufälliger Tag",
+      "unlockedLead": "{n} vergangene Tages-Challenges. Archivrunden zählen nicht für die Bestenliste.",
+      "offBoard": "Archivrunden sind Übung und zählen nicht für die Bestenliste."
     }
   },
   "homeSeo": {
